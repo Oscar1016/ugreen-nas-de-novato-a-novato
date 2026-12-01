@@ -1,67 +1,75 @@
-# 04. Docker y cómo entender un YAML de manera sencilla
+# 04. Docker y YAML explicado fácil: usos reales en tu NAS
 
-Una de las mejores ventajas de tener un NAS moderno como el **UGREEN DXP2800 GT** es que no sirve solo para guardar archivos: puedes ejecutar **contenedores Docker** con servicios propios 24/7.
-
----
-
-## 1. ¿Qué es Docker sin tecnicismos?
-
-Imagina que quieres montar 4 programas distintos en el NAS. Si los instalas directamente encima del sistema operativo, cada uno pide versiones distintas de librerías, ensucia carpetas del sistema y puede romper al de al lado al actualizar.
-
-**Docker mete cada programa en una caja aislada ("contenedor")** que ya trae todo lo necesario para funcionar.
-- Si borras el contenedor, el sistema base del NAS queda intacto.
-- Si actualizas una app, sustituyes la "caja" manteniendo tus datos a salvo en una carpeta aparte (**volumen**).
+Un NAS moderno como el **UGREEN DXP2800 GT** no sirve únicamente para guardar carpetas en red: al incluir soporte para **Docker**, puedes convertirlo en un pequeño servidor doméstico capaz de alojar todo tipo de aplicaciones funcionando las 24 horas en local.
 
 ---
 
-## 2. Posibles usos prácticos de Docker en un NAS
+## 1. ¿Qué es Docker y por qué es tan útil?
 
-| Categoría | Qué puedes montar en tu NAS | Para qué te sirve |
+**Docker** es una herramienta que permite ejecutar aplicaciones dentro de **contenedores**: pequeños entornos aislados que incluyen todo lo necesario para que un programa funcione de manera local en tu NAS, sin tener que instalar dependencias manualmente sobre el sistema operativo.
+
+La mayor ventaja de este enfoque es la **independencia**:
+
+- Cada servicio vive en su propio contenedor, aislado del sistema base de **UGOS Pro** y del resto de aplicaciones.
+- Si una aplicación se configura mal, falla tras una prueba o se rompe algún ajuste interno, **no estropea el NAS ni afecta a los demás servicios**. Basta con borrar el contenedor y volver a crearlo desde cero en segundos (manteniendo tus archivos personales intactos si los guardaste en una carpeta/volumen aparte).
+
+---
+
+## 2. Posibles usos de Docker en un NAS (posibilidades casi infinitas)
+
+Al ejecutar contenedores en local puedes montar prácticamente cualquier servicio que imagines y adaptarlo a tus necesidades:
+
+| Uso habitual | Ejemplo conocido | Qué consigues en local |
 | :--- | :--- | :--- |
-| **Fotos y nube personal** | Alternativas autoalojadas a Google Photos / Drive | Guardar fotos del móvil automáticamente sin depender de cuotas mensuales |
-| **Multimedia** | Servidor de películas, series o música | Ver tu biblioteca local desde la tele, móvil o tablet |
-| **Seguridad y contraseñas** | Gestor de contraseñas propio | Guardar tus claves cifradas bajo tu propio control |
-| **Red y utilidades** | Bloqueador de publicidad DNS, paneles de control (*dashboard*), proxies | Quitar rastreadores en red local o centralizar accesos a tus servicios |
-| **Productividad / apuntes** | Wikis personales, gestores de documentos PDF/facturas | Tener tus apuntes de la carrera y documentos ordenados y buscables |
+| **Streaming multimedia** | **Jellyfin** | Tu propio "Netflix" privado para ver películas, series o música en la tele, móvil o PC |
+| **Gestión de fotos** | **Immich** | Tu propio "Google Fotos" gratuito para guardar copias automáticas de las fotos del móvil |
+| **Servidores de videojuegos** | **Minecraft, Terraria, ARK…** | Tus propios servidores dedicados para jugar con amigos sin pagar hosting mensual |
+| **Utilidades y productividad** | Gestores de contraseñas, paneles web, bloqueadores DNS… | Control total sobre tus datos, servicios sin suscripciones y aprendizaje práctico |
 
 ---
 
-## 3. Qué es un archivo `YAML` explicado fácil
+## 3. ¿Qué es un archivo `YAML`? (Explicado por encima)
 
-Para no tener que escribir comandos larguísimos en la terminal cada vez que arrancas un contenedor, usamos **Docker Compose**, que lee un archivo llamado `compose.yaml` (o `docker-compose.yml`).
+Para poner en marcha estos contenedores de forma ordenada (mediante **Docker Compose**), se utilizan archivos de configuración en formato **YAML** (normalmente llamados `compose.yaml` o `docker-compose.yml`).
 
-**YAML** es simplemente un archivo de texto con **listas y pares `clave: valor`**, donde la **jerarquía se marca con espacios al principio de la línea**.
+> [!IMPORTANT]
+> **YAML no es un lenguaje de programación.** No tiene bucles, condiciones ni lógica de programación; es simplemente un **formato de texto para escribir configuraciones** de forma legible mediante pares `clave: valor` y listas ordenadas con espacios.
 
-### Las 3 reglas de oro de YAML (para que no te dé error)
+Dicho de forma sencilla: es la "ficha de instrucciones" donde le dices a Docker qué aplicación descargar, en qué puerto quieres abrirla y en qué carpeta del NAS debe guardar tus datos.
 
-1. **Usa SIEMPRE espacios, nunca tabuladores (`Tab`)**: normalmente 2 espacios por nivel.
-2. **Después de los dos puntos `:` va un espacio**: `image: nginx:alpine` (bien), `image:nginx:alpine` (error).
-3. **Los guiones `- ` indican una lista** de elementos dentro de un bloque.
+### ¿De dónde saco el código YAML si estoy empezando?
+
+No hace falta inventar ni memorizar los archivos YAML desde cero:
+
+1. **Documentación oficial de cada aplicación:** Casi todos los proyectos pensados para autoalojamiento (*self-hosting*) publican en su web oficial o en su repositorio de GitHub un bloque `compose.yaml` listo para copiar y pegar. Solo tienes que cambiar tu carpeta local o tu zona horaria.
+2. **Apoyo con IA:** En mi caso, mientras aprendía, me apoyaba en **Gemini** para pedirle ejemplos de `compose.yaml` adaptados a mis carpetas, entender qué hacía cada línea o corregir errores de formato antes de lanzarlo en el NAS.
 
 ---
 
-## 4. Anatomía de un `compose.yaml` línea a línea
+## 4. Qué mirar en un `compose.yaml` antes de arrancarlo
+
+Cuando copies un archivo YAML de una web oficial o generado con ayuda de la IA, fíjate principalmente en estos bloques:
 
 ```yaml
-services:                        # 1. Lista de contenedores que queremos levantar
-  mi-web:                        # 2. Nombre interno del servicio (lo eliges tú)
-    image: nginx:alpine          # 3. Qué programa descargar de Docker Hub
-    container_name: mi-web       # 4. Nombre visible del contenedor en Docker / UGOS Pro
-    restart: unless-stopped      # 5. Si se reinicia el NAS, vuelve a arrancar solo
-    ports:                       # 6. Conexión de red: "PUERTO_NAS:PUERTO_DENTRO_DEL_CONTENEDOR"
+services:                        # Lista de contenedores que se van a crear
+  mi-app:                        # Nombre del servicio dentro de este archivo
+    image: nombre/aplicacion     # Imagen oficial que descargará Docker
+    container_name: mi-app       # Nombre visible del contenedor en UGOS Pro
+    restart: unless-stopped      # Se inicia solo si reinicias el NAS
+    ports:                       # "PUERTO_EN_TU_NAS:PUERTO_INTERNO"
       - "8085:80"
-    volumes:                     # 7. Carpetas persistentes: "CARPETA_EN_TU_NAS:CARPETA_INTERNA"
-      - ./html:/usr/share/nginx/html
-    environment:                 # 8. Variables de ajuste (idioma, zona horaria, usuario...)
+    volumes:                     # "CARPETA_EN_TU_NAS:CARPETA_INTERNA"
+      - ./datos:/config
+    environment:                 # Ajustes básicos (zona horaria, idioma...)
       - TZ=Europe/Madrid
 ```
 
-### Cómo leer `ports` y `volumes` sin liarse
+### Reglas mínimas para que no dé error
 
-En ambos casos la regla visual es siempre: **`IZQUIERDA (tu NAS) : DERECHA (el contenedor)`**.
-
-- **`"8085:80"`**: Dentro del contenedor la web escucha en el puerto `80`, pero tú entras desde tu navegador usando el `8085` del NAS (`http://IP_DEL_NAS:8085`). Así dos apps distintas no chocan por el mismo puerto.
-- **`"./html:/usr/share/nginx/html"`**: Lo que guardes en la carpeta `./html` de tu NAS sobrevive aunque borres o actualices el contenedor.
+- **Respeta siempre los espacios al principio de línea** (en YAML no se usan tabuladores `Tab`, normalmente 2 espacios por nivel).
+- En **`ports`** y **`volumes`**, el lado izquierdo (`8085` o `./datos`) es **tu NAS** y el lado derecho (`80` o `/config`) es el interior del contenedor:
+  - Si ya tienes otra app usando el puerto `8085` en el NAS, cambias solo el número de la izquierda.
+  - Si actualizas o recreas el contenedor, lo que esté guardado en la carpeta `./datos` de tu NAS no se pierde.
 
 ---
 
