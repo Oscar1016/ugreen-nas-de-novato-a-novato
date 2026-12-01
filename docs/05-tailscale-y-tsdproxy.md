@@ -44,9 +44,9 @@ Para evitar memorizar números, se añade **un segundo contenedor Docker llamado
 
 ---
 
-## 4. Qué necesitas preparar para usarlo
+## 4. Cómo se activa en cualquier aplicación Docker
 
-En la carpeta [`stacks/tsdproxy/`](../stacks/tsdproxy/compose.yaml) tienes una plantilla base lista para empezar con TSDProxy, y en [`stacks/ejemplo-app-nas/`](../stacks/ejemplo-app-nas/compose.yaml) verás cómo se añaden estas etiquetas simples a cualquier aplicación:
+En el archivo `compose.yaml` de cada aplicación que quieras exponer con nombre propio dentro de Tailscale, basta con añadir estas etiquetas simples (`labels`):
 
 ```yaml
     labels:

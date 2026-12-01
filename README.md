@@ -112,18 +112,6 @@ Cómo seguir accediendo a tu almacenamiento y a tus aplicaciones cuando te lleva
 
 ---
 
-## Plantillas de ejemplo (`stacks/`)
-
-En la carpeta [`stacks/`](stacks/) encontrarás ejemplos de archivos `compose.yaml` comentados para empezar a practicar:
-
-- [`stacks/tsdproxy/`](stacks/tsdproxy/compose.yaml): Plantilla base del contenedor **TSDProxy** con archivo de configuración de ejemplo sin credenciales reales.
-- [`stacks/ejemplo-app-nas/`](stacks/ejemplo-app-nas/compose.yaml): Ejemplo sencillo para añadir una aplicación y asignarle un enlace fácil dentro de Tailscale.
-
-> [!WARNING]
-> Nunca subas a GitHub tus claves privadas reales de Tailscale ni archivos con contraseñas. El archivo [`.gitignore`](.gitignore) de este repositorio está configurado para ignorarlos por seguridad.
-
----
-
 ## Licencia
 
 Este proyecto se distribuye bajo la licencia [MIT](LICENSE). Puedes consultarlo, adaptarlo y usarlo libremente para montar tu propio NAS.
