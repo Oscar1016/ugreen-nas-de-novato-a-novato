@@ -76,6 +76,10 @@ En la línea `ports` de un YAML (`"IZQUIERDA:DERECHA"`, por ejemplo `"8085:80"`)
 - **A la izquierda (`8085`) va el puerto que tú eliges en el NAS:** es el portal por el que entrarás desde el navegador (`http://IP_DEL_NAS:8085`). Puedes poner el número libre que quieras; si otra aplicación ya usa ese portal, simplemente lo cambias por otro distinto.
 - **A la derecha (`80`) va el puerto interno asignado a la aplicación dentro del contenedor:** es el puerto que viene predefinido en la imagen oficial del programa. Ese número de la derecha **no se suele cambiar**, porque es donde el contenedor espera recibir las conexiones internamente.
 
+> [!WARNING]
+> **Solo funciona en red local (a menos que abras puertos):**
+> Mientras no abras puertos en tu router, estas aplicaciones únicamente serán accesibles dentro de tu propia red doméstica (cuando estás en casa) y **no se comunicarán con el exterior**. Aunque es posible abrir puertos en el router para salir a internet, **hacerlo al azar o sin medidas de seguridad es peligroso**, ya que equivale a dejar abierta la puerta de tu red doméstica frente a posibles ataques externos. En el siguiente módulo verás cómo conectarte desde fuera de casa sin abrir puertos mediante **Tailscale**.
+
 ### Reglas mínimas para que no dé error
 
 - **Respeta siempre los espacios al principio de línea** (en YAML no se usan tabuladores `Tab`, normalmente 2 espacios por nivel).
