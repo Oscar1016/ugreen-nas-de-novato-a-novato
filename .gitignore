@@ -1,0 +1,17 @@
+# Claves privadas y configuraciones sensibles
+*.key
+authkey
+config/authkey
+config/tsdproxy.yaml
+.env
+
+# Datos persistentes locales de contenedores
+data/
+tsdproxy-data/
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

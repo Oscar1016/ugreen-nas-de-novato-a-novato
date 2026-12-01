@@ -1,0 +1,23 @@
+# Stack base de TSDProxy (Tailscale Docker Proxy)
+# Guía asociada: ../../docs/05-tailscale-y-tsdproxy.md
+
+services:
+  tsdproxy:
+    image: almeidapaulopt/tsdproxy:2
+    container_name: tsdproxy
+    restart: unless-stopped
+    ports:
+      # Puerto del panel web local de TSDProxy (opcional)
+      - "8080:8080"
+    volumes:
+      # Permite a TSDProxy leer eventos y labels de tus otros contenedores
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Carpeta de estado de Tailscale (para no perder la identidad al recrear el contenedor)
+      - tsdproxy-data:/data
+      # Carpeta donde guardarás tsdproxy.yaml y/o tu archivo authkey (ignorada en .gitignore)
+      - ./config:/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  tsdproxy-data:
