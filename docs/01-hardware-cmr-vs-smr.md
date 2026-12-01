@@ -40,10 +40,13 @@ El ***shucking*** consiste en comprar un disco duro externo de sobremesa (de los
 
 En mi caso, debido a la fuerte subida de precios de los discos duros internos orientados a NAS, decidí comprar un **WD My Book** y hacer *shucking* para aprovechar el disco de su interior. Con esta alternativa logré **ahorrarme varios cientos de euros** respecto al precio que tenía el disco interno equivalente en ese momento.
 
-> [!NOTE]
-> Si te planteas hacer *shucking*:
-> - Comprueba antes qué capacidad estás comprando (en modelos externos de gran capacidad de WD, como los de 8 TB o más, suelen montar discos CMR en su interior).
-> - Ten presente que abrir la carcasa externa suele implicar perder la garantía comercial original del producto.
+### Precauciones antes de abrir la carcasa
+
+1. **Pruébalo primero sin abrirlo:** Antes de hacer *shucking*, conecta el disco por USB al ordenador y comprueba con **CrystalDiskInfo** que su estado de salud es correcto y que funciona perfectamente (sin sectores reasignados ni errores). Así, si viene defectuoso de fábrica o dañado por el transporte, puedes devolverlo o tramitar cambio sin problema.
+2. **Comprueba la capacidad:** En los modelos externos de gran capacidad de WD (por ejemplo, de 8 TB o más) suelen montarse discos CMR en su interior.
+
+> [!WARNING]
+> **Pérdida de garantía:** Al hacer *shucking* y abrir la carcasa externa del disco **pierdes automáticamente la garantía oficial del fabricante**. Asegúrate de haber probado bien el disco con **CrystalDiskInfo** antes de desmontarlo.
 
 ---
 
