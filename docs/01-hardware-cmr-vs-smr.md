@@ -1,4 +1,4 @@
-# 01. Discos duros para NAS: CMR vs SMR (y cómo ahorrar con *shucking*)
+# 01. Elección de discos HDD: CMR vs SMR y ahorro con *shucking*
 
 Al montar un NAS desde cero, es muy común fijarse únicamente en la capacidad del disco duro (4 TB, 8 TB, 12 TB…). Sin embargo, más allá del tamaño, los fabricantes diseñan distintas gamas de discos mecánicos (**HDD**) que se diferencian por la tecnología con la que graban los datos: **SMR** y **CMR**.
 

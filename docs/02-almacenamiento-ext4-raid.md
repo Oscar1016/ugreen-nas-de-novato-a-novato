@@ -1,4 +1,4 @@
-# 02. Sistemas de archivos y modos RAID en un NAS
+# 02. Formatos de disco (`ext4` vs `Btrfs`) y configuraciones RAID
 
 Al inicializar los discos en **UGOS Pro** (o en cualquier NAS), tendrás que tomar dos decisiones clave antes de empezar a guardar archivos: elegir el **sistema de archivos** (`ext4` o `Btrfs`) y decidir cómo se organizarán tus discos (**Basic** o algún nivel de **RAID**).
 

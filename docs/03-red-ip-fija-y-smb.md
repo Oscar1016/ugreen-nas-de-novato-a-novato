@@ -1,4 +1,4 @@
-# 03. Red local y carpetas compartidas: IP fija (DHCP estático) y SMB
+# 03. Red local: IP fija por DHCP estático, protocolo SMB y permisos
 
 Una vez instalados los discos y creado el almacenamiento, el siguiente paso fundamental es asegurarte de que tu NAS sea siempre fácil de localizar dentro de casa y poder usar sus carpetas cómodamente desde el ordenador.
 

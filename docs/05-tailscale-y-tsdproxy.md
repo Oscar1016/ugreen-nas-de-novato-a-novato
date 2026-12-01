@@ -1,4 +1,4 @@
-# 05. Acceso remoto seguro: Tailscale y TSDProxy
+# 05. Acceso remoto sin abrir puertos: Tailscale y TSDProxy
 
 Tener el NAS funcionando dentro de casa resuelve el almacenamiento y los servicios en red local, pero surge una limitación evidente en cuanto sales por la puerta.
 

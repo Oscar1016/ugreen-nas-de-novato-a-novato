@@ -1,4 +1,4 @@
-# 04. Docker y YAML explicado fácil: usos reales en tu NAS
+# 04. Docker, casos de uso, archivos YAML y gestión de puertos
 
 Un NAS moderno como el **UGREEN DXP2800 GT** no sirve únicamente para guardar carpetas en red: al incluir soporte para **Docker**, puedes convertirlo en un pequeño servidor doméstico capaz de alojar todo tipo de aplicaciones funcionando las 24 horas en local.
 
