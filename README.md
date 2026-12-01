@@ -1,4 +1,4 @@
-# UGREEN NAS para Novatos (DXP2800 GT + Docker + Tailscale)
+# Ugreen NAS: de novato a novato (DXP2800 GT + Docker + Tailscale)
 
 ![Hardware](https://img.shields.io/badge/NAS-UGREEN%20DXP2800%20GT-1f6feb?style=for-the-badge)
 ![OS](https://img.shields.io/badge/OS-UGOS%20Pro-2ea44f?style=for-the-badge)
