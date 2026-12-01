@@ -64,12 +64,22 @@ services:                        # Lista de contenedores que se van a crear
       - TZ=Europe/Madrid
 ```
 
+### Entender los puertos fácil: la calle y el portal
+
+Para no liarse con los puertos (`ports`), funciona muy bien esta analogía:
+
+- **El enlace / IP del NAS es la calle** (por ejemplo, `http://192.168.1.100`).
+- **El puerto es el portal del edificio** (`:8085`, `:8096`, `:2283`…). Todas tus aplicaciones Docker viven en la misma calle (la IP de tu NAS), pero cada una tiene su propio portal para que el tráfico sepa a qué puerta llamar.
+
+En la línea `ports` de un YAML (`"IZQUIERDA:DERECHA"`, por ejemplo `"8085:80"`):
+
+- **A la izquierda (`8085`) va el puerto que tú eliges en el NAS:** es el portal por el que entrarás desde el navegador (`http://IP_DEL_NAS:8085`). Puedes poner el número libre que quieras; si otra aplicación ya usa ese portal, simplemente lo cambias por otro distinto.
+- **A la derecha (`80`) va el puerto interno asignado a la aplicación dentro del contenedor:** es el puerto que viene predefinido en la imagen oficial del programa. Ese número de la derecha **no se suele cambiar**, porque es donde el contenedor espera recibir las conexiones internamente.
+
 ### Reglas mínimas para que no dé error
 
 - **Respeta siempre los espacios al principio de línea** (en YAML no se usan tabuladores `Tab`, normalmente 2 espacios por nivel).
-- En **`ports`** y **`volumes`**, el lado izquierdo (`8085` o `./datos`) es **tu NAS** y el lado derecho (`80` o `/config`) es el interior del contenedor:
-  - Si ya tienes otra app usando el puerto `8085` en el NAS, cambias solo el número de la izquierda.
-  - Si actualizas o recreas el contenedor, lo que esté guardado en la carpeta `./datos` de tu NAS no se pierde.
+- En **`volumes`** ocurre igual con las carpetas (`"CARPETA_EN_TU_NAS:CARPETA_INTERNA"`): a la izquierda eliges en qué carpeta de tu NAS se guardan tus archivos (`./datos`) y a la derecha va la ruta interna que espera la aplicación (`/config`). Así, si actualizas o recreas el contenedor, tus datos no se pierden.
 
 ---
 
