@@ -1,34 +1,49 @@
-# 01. Discos duros para NAS: CMR vs SMR
+# 01. Discos duros para NAS: CMR vs SMR (y cómo ahorrar con *shucking*)
 
-Al comprar discos duros mecánicos (HDD) para un NAS, la capacidad no es lo único que importa. El detalle que más suele pillar por sorpresa a quien empieza es el método de grabación magnética del disco: **CMR** frente a **SMR**.
+Al montar un NAS desde cero, es muy común fijarse únicamente en la capacidad del disco duro (4 TB, 8 TB, 12 TB…). Sin embargo, más allá del tamaño, los fabricantes diseñan distintas gamas de discos mecánicos (**HDD**) que se diferencian por la tecnología con la que graban los datos: **SMR** y **CMR**.
+
+Elegir bien entre ambas marca la diferencia en el rendimiento y la fiabilidad de tu NAS a largo plazo.
 
 ---
 
-## ¿Qué diferencia hay?
+## 1. ¿Qué diferencia hay entre SMR y CMR?
 
-| Característica | CMR (*Conventional Magnetic Recording*) | SMR (*Shingled Magnetic Recording*) |
+| Característica | SMR (*Shingled Magnetic Recording*) | CMR (*Conventional Magnetic Recording*) |
 | :--- | :--- | :--- |
-| **Cómo escribe datos** | Pistas separadas, cada una independiente | Pistas parcialmente solapadas (como tejas en un tejado) |
-| **Velocidad en escrituras continuas** | Estable y predecible | Empieza rápido (caché) y luego cae drásticamente |
-| **Comportamiento en RAID** | Recomendado para NAS y reconstrucciones | Problemático: las reconstrucciones pueden tardar muchísimo o dar errores |
-| **Uso ideal** | NAS, servidores 24/7, RAID | Copias frías puntuales o archivo de poco cambio |
+| **Orientación principal** | Ordenadores domésticos y almacenamiento ocasional | Servidores, NAS y trabajo continuo |
+| **Escritura constante** | Pierde velocidad cuando se escriben muchos datos seguidos | Mantiene un rendimiento estable y predecible |
+| **Adecuado para NAS / RAID** | ❌ No recomendable | ✅ Sí, es la opción recomendada |
+
+### Explicado de forma sencilla
+
+- **Discos SMR:** Están pensados principalmente para **PCs domésticos y almacenamiento de uso cotidiano** (guardar documentos, fotos o copias puntuales que luego casi solo vas a consultar). Para abaratar costes y meter más gigas, las pistas de datos se graban ligeramente solapadas, lo que penaliza mucho cuando hay que reescribir o mover datos de forma intensiva.
+- **Discos CMR:** Están **optimizados para soportar lecturas y escrituras constantes**. Graban cada pista de forma independiente, sin solaparse. En un NAS —donde puede haber contenedores Docker escribiendo a menudo, copias automáticas o un RAID trabajando— un disco CMR sufre menos estrés mecánico, mantiene la velocidad estable y tiende a **durar más y dar menos problemas**.
 
 ---
 
-## La analogía sencilla
+## 2. Ejemplos prácticos de discos (sin entrar en tecnicismos)
 
-- En un disco **CMR**, si quieres modificar una línea escrita en una hoja, la borras y escribes encima sin molestar a las líneas vecinas.
-- En un disco **SMR**, como las pistas se solapan unas sobre otras para meter más capacidad al mismo precio, modificar un trozo obliga al disco a **leer y reescribir varias pistas adyacentes** en segundo plano.
+Para orientarte rápido en tiendas sin perderte entre hojas técnicas:
 
-En un uso normal puntual apenas lo notas gracias a la caché del disco, pero en un **NAS** (donde copias gigas seguidos o reconstruyes un RAID) el disco se satura y la velocidad se desploma.
+- **Gamas habituales para PC de casa (cuidado con el SMR):**
+  - *Seagate BarraCuda* o *WD Blue* (en muchas de sus capacidades domésticas utilizan SMR). Funcionan bien dentro de un ordenador de escritorio normal, pero no son lo ideal para un NAS 24/7.
+- **Gamas pensadas para NAS (CMR):**
+  - **WD Red Plus** *(ojo: fíjate en el apellido "Plus"; los "WD Red" a secas en capacidades pequeñas llegaron a llevar SMR)*.
+  - **Seagate IronWolf**.
+  - **Toshiba N300**.
 
 ---
 
-## Recomendación práctica antes de comprar
+## 3. Mi experiencia: ahorrar haciendo *shucking* con un WD My Book
 
-1. Busca siempre en la ficha técnica oficial del fabricante el término **CMR** (en gamas específicas para NAS suele venir indicado claramente).
-2. Desconfía si solo ves el tamaño y las RPM sin especificar si es CMR o SMR.
-3. Si vas a usar RAID en un NAS de 2 bahías como el **UGREEN DXP2800 GT**, **evita mezclar o montar discos SMR**.
+El ***shucking*** consiste en comprar un disco duro externo de sobremesa (de los que van conectados por USB y enchufados a la corriente), abrir su carcasa de plástico con cuidado y **extraer el disco SATA de 3,5" que lleva dentro** para instalarlo directamente en las bahías del NAS.
+
+En mi caso, debido a la fuerte subida de precios de los discos duros internos orientados a NAS, decidí comprar un **WD My Book** y hacer *shucking* para aprovechar el disco de su interior. Con esta alternativa logré **ahorrarme varios cientos de euros** respecto al precio que tenía el disco interno equivalente en ese momento.
+
+> [!NOTE]
+> Si te planteas hacer *shucking*:
+> - Comprueba antes qué capacidad estás comprando (en modelos externos de gran capacidad de WD, como los de 8 TB o más, suelen montar discos CMR en su interior).
+> - Ten presente que abrir la carcasa externa suele implicar perder la garantía comercial original del producto.
 
 ---
 
