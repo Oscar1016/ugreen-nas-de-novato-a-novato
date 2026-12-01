@@ -7,16 +7,25 @@
 ![VPN](https://img.shields.io/badge/Remote-Tailscale%20%2B%20TSDProxy-4B32C3?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
-> Guía práctica de homelab y almacenamiento en red escrita **de novato a novato**, documentando paso a paso cómo entender, configurar y exponer de forma segura un **NAS UGREEN DXP2800 GT (UGOS Pro)** sin abrir puertos en el router.
+> Guía introductoria de almacenamiento en red y servicios domésticos escrita **de novato a novato**: cómo entender desde cero, montar y usar un **NAS UGREEN DXP2800 GT (UGOS Pro)** sin conocimientos avanzados previos y sin abrir puertos en el router.
 
-Soy estudiante de **Ingeniería de Computadores** y este repositorio reúne los conceptos, decisiones prácticas y plantillas YAML que fui aprendiendo al montar mi primer NAS desde cero, explicados de forma directa y comprensible.
+---
+
+## ¿Qué es este repositorio y para quién está pensado?
+
+Un **NAS (*Network Attached Storage*)** es, en esencia, un ordenador de bajo consumo conectado al router de tu casa pensado para almacenar tus archivos y ejecutar pequeñas aplicaciones de forma privada, sin depender de nubes de pago ni suscripciones mensuales.
+
+Soy estudiante de **Ingeniería de Computadores** y, al montar mi primer NAS, me di cuenta de que la mayoría de guías en internet dan demasiadas cosas por sabidas. Este repositorio reúne de forma ordenada y sencilla los conceptos esenciales que aprendí desde cero: desde elegir los discos adecuados hasta conectarte de forma segura desde fuera de casa.
+
+> [!NOTE]
+> El objetivo de estas guías es servir como **introducción clara para principiantes**, evitando tecnicismos innecesarios y centrándose en entender *qué hace cada pieza* y *por qué se configura así*.
 
 ---
 
 ## Mi equipo base y ampliación de hardware
 
-- **Equipo:** **UGREEN NASync DXP2800 GT** con sistema operativo **UGOS Pro**.
-- **Memoria RAM:** De fábrica el NAS incluía **8 GB de RAM SODIMM DDR4**. Como disponía de un módulo adicional de **16 GB SODIMM DDR4**, aproveché la segunda ranura para ampliarlo hasta **24 GB de RAM**, ganando margen de sobra para ejecutar contenedores Docker exigentes con total fluidez.
+- **Equipo:** **UGREEN NASync DXP2800 GT** con el sistema operativo **UGOS Pro**.
+- **Ampliación de memoria RAM:** De fábrica el NAS venía equipado con **8 GB de RAM SODIMM DDR4**. Como disponía de un módulo adicional de **16 GB SODIMM DDR4** sin usar, aproveché la segunda ranura disponible para ampliarlo hasta **24 GB de RAM**. Aunque para compartir archivos básicos 8 GB son suficientes, contar con 24 GB aporta muchísima holgura cuando empiezas a ejecutar varios servicios en Docker a la vez (gestor de fotos, streaming multimedia o servidores de videojuegos).
 
 ---
 
@@ -24,71 +33,68 @@ Soy estudiante de **Ingeniería de Computadores** y este repositorio reúne los 
 
 ```mermaid
 flowchart LR
-    subgraph Casa["🏠 Red Local (LAN)"]
-        PC["💻 PC Windows / Linux"]
+    subgraph Casa["🏠 Dentro de casa (Red local)"]
+        PC["💻 Ordenador Windows / Linux"]
     end
 
-    subgraph Fuera["🌍 Fuera de casa"]
-        Movil["📱 Móvil / Portátil"]
+    subgraph Fuera["🌍 Fuera de casa (Universidad, viaje...)"]
+        Movil["📱 Portátil / Móvil"]
     end
 
-    subgraph Tailnet["🔒 Red privada Tailscale"]
-        TS["Tailscale + MagicDNS"]
+    subgraph VPN["🔒 Túnel privado (Tailscale)"]
+        TS["Red privada Tailscale"]
     end
 
-    subgraph NAS["🖥️ UGREEN DXP2800 GT (UGOS Pro) - IP Fija"]
-        SMB["📂 Carpetas SMB"]
-        TSD["🔀 TSDProxy (Docker Socket)"]
-        App1["🐳 Jellyfin / Immich / Juegos"]
-        App2["🐳 Otros Contenedores"]
+    subgraph NAS["🖥️ UGREEN DXP2800 GT (IP fija)"]
+        SMB["📂 Carpetas en red (SMB)"]
+        TSD["🔀 TSDProxy (Enlaces simples)"]
+        Apps["🐳 Apps Docker (Jellyfin, Immich, Juegos...)"]
         Disco["💾 Discos CMR + ext4 / Btrfs + RAID"]
     end
 
-    PC -- "SMB (Unidad de red local)" --> SMB
-    Movil -- "VPN cifrada" --> TS
-    TS -- "HTTPS con nombres simples (sin abrir puertos)" --> TSD
-    TSD -- "Labels tsdproxy.enable=true" --> App1
-    TSD -- "Labels tsdproxy.enable=true" --> App2
+    PC -- "Como un disco duro más" --> SMB
+    Movil -- "Simula estar en casa" --> TS
+    TS -- "Sin abrir puertos en el router" --> TSD
+    TSD --> Apps
     SMB --> Disco
-    App1 --> Disco
-    App2 --> Disco
+    Apps --> Disco
 ```
 
 ---
 
 ## Estructura y contenido de la guía
 
-Cada documento de la carpeta [`docs/`](docs/) desarrolla un bloque concreto del montaje, explicado desde cero:
+Cada documento de la carpeta [`docs/`](docs/) funciona como un capítulo introductorio independiente:
 
 ### [01. Elección de discos HDD: CMR vs SMR y ahorro con *shucking*](docs/01-hardware-cmr-vs-smr.md)
-Introducción para elegir correctamente los discos duros antes de comprarlos y evitar problemas de rendimiento o fiabilidad en un NAS.
-- **Qué diferencia hay entre SMR y CMR:** por qué los discos SMR están orientados a PCs domésticos y por qué los CMR rinden mejor bajo escritura constante en un NAS.
-- **Ejemplos prácticos sin tecnicismos:** gamas recomendadas para NAS frente a discos de escritorio.
-- **Experiencia con *shucking* (WD My Book):** cómo ahorrar comprando un disco externo, la comprobación previa obligatoria con **CrystalDiskInfo** y la advertencia sobre la **pérdida de garantía**.
+Antes de comprar discos duros conviene saber que no todos sirven igual para un NAS, aunque tengan la misma capacidad.
+- **Diferencia entre SMR y CMR:** por qué los discos SMR están pensados para ordenadores domésticos y por qué los CMR soportan mejor el trabajo continuo de un NAS.
+- **Ejemplos sencillos:** gamas pensadas para PC frente a gamas orientadas a NAS.
+- **Experiencia con *shucking* (WD My Book):** cómo ahorrar comprando un disco externo, la importancia de probarlo antes con **CrystalDiskInfo** y la advertencia sobre la **pérdida de garantía**.
 
 ### [02. Formatos de disco (`ext4` vs `Btrfs`) y configuraciones RAID](docs/02-almacenamiento-ext4-raid.md)
-Explica cómo formatear y organizar físicamente el almacenamiento dentro de **UGOS Pro** según tus prioridades.
-- **`ext4` vs `Btrfs`:** rendimiento bruto frente a protección con *snapshots* y detección de corrupción, y por qué debes elegirlo bien antes de guardar datos.
-- **Modos de almacenamiento y RAID:** explicación de **Basic**, **RAID 0**, **RAID 1**, **RAID 5** y **RAID 10**, comparando cuándo compensa cada uno.
-- **Advertencia fundamental:** por qué **un RAID no es una copia de seguridad** si borras un archivo accidentalmente.
+Una vez instalados los discos, **UGOS Pro** te pedirá elegir cómo formatearlos y cómo organizarlos entre sí.
+- **`ext4` vs `Btrfs`:** rendimiento bruto para aplicaciones frente a funciones extra de protección para tus archivos personales.
+- **Modos de almacenamiento y RAID:** explicación sencilla de **Basic**, **RAID 0**, **RAID 1**, **RAID 5** y **RAID 10**, con sus ventajas y desventajas.
+- **Regla fundamental:** por qué un **RAID no sustituye a una copia de seguridad**.
 
 ### [03. Red local: IP fija por DHCP estático, protocolo SMB y permisos](docs/03-red-ip-fija-y-smb.md)
-Cubre la configuración básica de red en casa para localizar siempre el NAS y conectar sus carpetas al ordenador.
-- **IP fija desde el router (DHCP estático):** cómo evitar que la IP cambie y entrar siempre directo al escritorio web del NAS.
-- **Protocolo SMB:** cómo añadir carpetas del NAS como si fueran un disco duro más (unidad de red en Windows y uso en Linux).
-- **Usuarios y permisos por carpeta:** cómo limitar qué puede ver o editar cada usuario sin compartir todo el NAS.
+Configuración básica en tu red doméstica para encontrar siempre el NAS a la primera y trabajar con sus carpetas cómodamente.
+- **IP fija desde el router (DHCP estático):** cómo evitar que la dirección del NAS cambie sola y poder abrir siempre su escritorio web sin ir buscándola.
+- **Protocolo SMB:** cómo conectar carpetas del NAS en Windows como una unidad de red más y también cómo acceder desde Linux.
+- **Usuarios y permisos por carpeta:** cómo decidir qué carpetas puede ver o editar cada persona sin exponer todo el almacenamiento.
 
 ### [04. Docker, casos de uso, archivos YAML y gestión de puertos](docs/04-docker-y-yaml-facil.md)
-Introduce el despliegue de aplicaciones dentro del NAS mediante contenedores independientes, sin necesidad de programar.
-- **Qué es Docker y aislamiento:** por qué cada app se ejecuta de forma independiente y puedes borrarla y recrearla si algo falla.
-- **Usos prácticos reales:** ejemplos como **Jellyfin** (streaming propio), **Immich** (alternativa a Google Fotos) o servidores de videojuegos (**Minecraft**, **Terraria**, **ARK**).
-- **Qué es un YAML (sin ser programación) y puertos:** cómo obtener plantillas oficiales o con **Gemini**, la analogía de **"la calle y el portal"** para los puertos (`IZQUIERDA:DERECHA`), y por qué sin abrir puertos solo funciona en local.
+Cómo sacarle partido al NAS más allá de guardar archivos ejecutando tus propias aplicaciones locales.
+- **Qué es Docker:** contenedores independientes fáciles de probar, borrar y recrear si algo falla.
+- **Ejemplos de uso real:** montar tu propio *Netflix* (**Jellyfin**), tu propio *Google Fotos* (**Immich**) o servidores de juegos (**Minecraft**, **Terraria**, **ARK**).
+- **Qué es un YAML y cómo funcionan los puertos:** introducción sencilla sin tecnicismos, dónde conseguir plantillas (webs oficiales o **Gemini**), la analogía de **"la calle y el portal"** y el aviso sobre red local frente a abrir puertos.
 
 ### [05. Acceso remoto sin abrir puertos: Tailscale y TSDProxy](docs/05-tailscale-y-tsdproxy.md)
-Explica cómo seguir usando el NAS y tus servicios cuando te llevas el portátil fuera de casa, manteniendo la red segura.
-- **El problema al salir de casa y el riesgo de abrir puertos:** por qué no debes abrir puertos al azar hacia internet.
-- **VPN privada con Tailscale en Docker:** cómo simular que sigues dentro de la red local de tu casa desde cualquier lugar.
-- **Enlaces fáciles con TSDProxy:** cómo añadir un segundo contenedor proxy para sustituir IPs y puertos difíciles de recordar por direcciones web simples con HTTPS.
+Cómo seguir accediendo a tu almacenamiento y a tus aplicaciones cuando te llevas el portátil fuera de casa, sin comprometer la seguridad de tu red.
+- **El límite de la red local:** por qué fuera de casa pierdes la conexión al NAS y por qué abrir puertos al azar en el router es arriesgado.
+- **VPN privada con Tailscale:** cómo usar un contenedor Docker para simular que sigues conectado a la red de tu casa.
+- **Enlaces fáciles con TSDProxy:** cómo añadir otro contenedor para olvidarte de IPs y puertos difíciles de recordar.
 
 ---
 
@@ -96,28 +102,28 @@ Explica cómo seguir usando el NAS y tus servicios cuando te llevas el portátil
 
 | Decisión | Opción elegida | Por qué en este proyecto |
 | :--- | :--- | :--- |
-| **Memoria RAM** | **8 GB + 16 GB DDR4 SODIMM (24 GB)** | Aprovechamiento de módulo extra para ejecutar varios contenedores Docker con holgura |
-| **Tecnología de discos** | **CMR** *(vía shucking WD My Book)* | Estabilidad en escrituras continuas frente a SMR y ahorro importante frente a discos internos |
-| **Sistema de archivos** | **`ext4` / `Btrfs`** | `ext4` para máximo rendimiento bruto en apps; `Btrfs` para datos con *snapshots* |
-| **Direccionamiento local** | **DHCP estático en el router** | Mantiene fija la IP del NAS para entrar directo al panel web y mantener unidades de red |
-| **Compartición de archivos** | **SMB con usuarios por carpeta** | Montaje como unidad de red en Windows/Linux aislando permisos por usuario |
-| **Despliegue de servicios** | **Docker + `compose.yaml`** | Aplicaciones independientes fáciles de reconstruir si algo falla |
-| **Acceso remoto** | **Tailscale + TSDProxy** | Simula estar en red local sin abrir puertos y genera enlaces simples en lugar de IPs |
+| **Memoria RAM** | **8 GB + 16 GB DDR4 SODIMM (24 GB)** | Aprovechamiento de un módulo extra para mover varios contenedores Docker con fluidez |
+| **Tecnología de discos** | **CMR** *(vía shucking WD My Book)* | Mayor estabilidad ante escritura continua frente a SMR y ahorro económico importante |
+| **Sistema de archivos** | **`ext4` / `Btrfs`** | `ext4` para apps y rendimiento bruto; `Btrfs` para almacenamiento con *snapshots* |
+| **Direccionamiento local** | **DHCP estático en el router** | Mantiene fija la IP del NAS para entrar directo al panel web y no romper unidades de red |
+| **Compartición de archivos** | **SMB con usuarios por carpeta** | Acceso como disco duro en red en Windows y Linux con permisos separados por usuario |
+| **Despliegue de servicios** | **Docker + `compose.yaml`** | Aplicaciones independientes fáciles de reinstalar sin afectar al sistema del NAS |
+| **Acceso remoto** | **Tailscale + TSDProxy** | Simula estar en casa sin abrir puertos y sustituye IPs largas por enlaces fáciles |
 
 ---
 
-## Plantillas listas para usar (`stacks/`)
+## Plantillas de ejemplo (`stacks/`)
 
-En la carpeta [`stacks/`](stacks/) tienes ejemplos de `compose.yaml` comentados línea a línea:
+En la carpeta [`stacks/`](stacks/) encontrarás ejemplos de archivos `compose.yaml` comentados para empezar a practicar:
 
-- [`stacks/tsdproxy/`](stacks/tsdproxy/compose.yaml): Contenedor base de **TSDProxy** junto con archivo de configuración de ejemplo sin credenciales expuestas.
-- [`stacks/ejemplo-app-nas/`](stacks/ejemplo-app-nas/compose.yaml): Plantilla genérica para añadir cualquier servicio Docker y exponerlo automáticamente en Tailscale mediante *labels*.
+- [`stacks/tsdproxy/`](stacks/tsdproxy/compose.yaml): Plantilla base del contenedor **TSDProxy** con archivo de configuración de ejemplo sin credenciales reales.
+- [`stacks/ejemplo-app-nas/`](stacks/ejemplo-app-nas/compose.yaml): Ejemplo sencillo para añadir una aplicación y asignarle un enlace fácil dentro de Tailscale.
 
 > [!WARNING]
-> Nunca subas a GitHub tu **Auth Key** real de Tailscale ni archivos `.env` con contraseñas. El archivo [`.gitignore`](.gitignore) de este repositorio ya bloquea `authkey`, `config/tsdproxy.yaml` y `.env` por seguridad.
+> Nunca subas a GitHub tus claves privadas reales de Tailscale ni archivos con contraseñas. El archivo [`.gitignore`](.gitignore) de este repositorio está configurado para ignorarlos por seguridad.
 
 ---
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia [MIT](LICENSE). Puedes copiar, adaptar y mejorar estas guías y plantillas para tu propio homelab.
+Este proyecto se distribuye bajo la licencia [MIT](LICENSE). Puedes consultarlo, adaptarlo y usarlo libremente para montar tu propio NAS.

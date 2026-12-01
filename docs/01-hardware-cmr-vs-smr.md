@@ -1,8 +1,8 @@
 # 01. Elección de discos HDD: CMR vs SMR y ahorro con *shucking*
 
-Al montar un NAS desde cero, es muy común fijarse únicamente en la capacidad del disco duro (4 TB, 8 TB, 12 TB…). Sin embargo, más allá del tamaño, los fabricantes diseñan distintas gamas de discos mecánicos (**HDD**) que se diferencian por la tecnología con la que graban los datos: **SMR** y **CMR**.
+Cuando empiezas a buscar discos duros para montar un NAS, lo más habitual es fijarse únicamente en cuántos terabytes (TB) necesitas y en el precio. Sin embargo, más allá de la capacidad, los fabricantes producen distintos tipos de discos mecánicos (**HDD**) pensados para usos muy diferentes.
 
-Elegir bien entre ambas marca la diferencia en el rendimiento y la fiabilidad de tu NAS a largo plazo.
+Un ordenador doméstico suele encenderse unas horas al día y guardar archivos de vez en cuando. Un **NAS**, en cambio, está pensado para permanecer encendido de forma continua, atender peticiones desde varios dispositivos y escribir datos con frecuencia. Por eso es tan importante conocer la diferencia entre los discos **SMR** y **CMR**.
 
 ---
 
@@ -10,44 +10,49 @@ Elegir bien entre ambas marca la diferencia en el rendimiento y la fiabilidad de
 
 | Característica | SMR (*Shingled Magnetic Recording*) | CMR (*Conventional Magnetic Recording*) |
 | :--- | :--- | :--- |
-| **Orientación principal** | Ordenadores domésticos y almacenamiento ocasional | Servidores, NAS y trabajo continuo |
-| **Escritura constante** | Pierde velocidad cuando se escriben muchos datos seguidos | Mantiene un rendimiento estable y predecible |
-| **Adecuado para NAS / RAID** | ❌ No recomendable | ✅ Sí, es la opción recomendada |
+| **Para qué está pensado** | Ordenadores de casa y uso doméstico ocasional | NAS, servidores y escritura frecuente |
+| **Comportamiento al escribir mucho** | La velocidad cae cuando se llena o se reescribe bastante | Mantiene una velocidad estable y constante |
+| **Recomendado para un NAS** | ❌ Mejor evitarlo | ✅ Sí, es la opción ideal |
 
 ### Explicado de forma sencilla
 
-- **Discos SMR:** Están pensados principalmente para **PCs domésticos y almacenamiento de uso cotidiano** (guardar documentos, fotos o copias puntuales que luego casi solo vas a consultar). Para abaratar costes y meter más gigas, las pistas de datos se graban ligeramente solapadas, lo que penaliza mucho cuando hay que reescribir o mover datos de forma intensiva.
-- **Discos CMR:** Están **optimizados para soportar lecturas y escrituras constantes**. Graban cada pista de forma independiente, sin solaparse. En un NAS —donde puede haber contenedores Docker escribiendo a menudo, copias automáticas o un RAID trabajando— un disco CMR sufre menos estrés mecánico, mantiene la velocidad estable y tiende a **durar más y dar menos problemas**.
+- **Discos SMR:** Están orientados principalmente a **PCs de casa y almacenamiento doméstico normal** (guardar fotos, copias puntuales o archivos que luego casi siempre vas a leer sin modificarlos). Para abaratar el coste por terabyte, estos discos agrupan sus pistas de datos muy juntas, casi montadas unas sobre otras. El problema aparece cuando borras, mueves o escribes grandes cantidades de datos de forma continua: el disco tiene que reorganizar varias zonas a la vez, se vuelve mucho más lento y trabaja bastante más forzado.
+- **Discos CMR:** Graban cada pista de información de manera independiente y **están optimizados para soportar lecturas y escrituras constantes**. En un NAS —donde puedes tener carpetas compartidas en uso diario, copias automáticas, contenedores Docker o un RAID funcionando— un disco CMR responde de forma mucho más estable, sufre menos desgaste bajo carga continua y **dura más tiempo sin dar problemas**.
 
 ---
 
 ## 2. Ejemplos prácticos de discos (sin entrar en tecnicismos)
 
-Para orientarte rápido en tiendas sin perderte entre hojas técnicas:
+No hace falta estudiarse hojas técnicas complejas para acertar al comprar; basta con distinguir a grandes rasgos las familias comerciales más conocidas:
 
-- **Gamas habituales para PC de casa (cuidado con el SMR):**
-  - *Seagate BarraCuda* o *WD Blue* (en muchas de sus capacidades domésticas utilizan SMR). Funcionan bien dentro de un ordenador de escritorio normal, pero no son lo ideal para un NAS 24/7.
-- **Gamas pensadas para NAS (CMR):**
-  - **WD Red Plus** *(ojo: fíjate en el apellido "Plus"; los "WD Red" a secas en capacidades pequeñas llegaron a llevar SMR)*.
+- **Gamas habituales de ordenador doméstico (muchos modelos son SMR):**
+  - Series básicas como **Seagate BarraCuda** o **WD Blue** suelen utilizar tecnología SMR en muchas de sus capacidades actuales. Para guardar juegos o archivos en un PC de sobremesa funcionan sin problema, pero no son recomendables si vas a montarlos en un NAS funcionando día y noche.
+- **Gamas pensadas específicamente para NAS (CMR):**
+  - **WD Red Plus** *(detalle importante: asegúrate de que ponga "Plus", porque los "WD Red" sin apellido en capacidades pequeñas llegaron a fabricarse con SMR)*.
   - **Seagate IronWolf**.
   - **Toshiba N300**.
 
 ---
 
-## 3. Mi experiencia: ahorrar haciendo *shucking* con un WD My Book
+## 3. Mi experiencia: comprar un WD My Book y hacer *shucking*
 
-El ***shucking*** consiste en comprar un disco duro externo de sobremesa (de los que van conectados por USB y enchufados a la corriente), abrir su carcasa de plástico con cuidado y **extraer el disco SATA de 3,5" que lleva dentro** para instalarlo directamente en las bahías del NAS.
+En determinadas épocas, los precios de los discos duros internos dedicados para NAS suben muchísimo, haciendo que montar dos discos de gran capacidad salga bastante caro para un presupuesto de estudiante.
 
-En mi caso, debido a la fuerte subida de precios de los discos duros internos orientados a NAS, decidí comprar un **WD My Book** y hacer *shucking* para aprovechar el disco de su interior. Con esta alternativa logré **ahorrarme varios cientos de euros** respecto al precio que tenía el disco interno equivalente en ese momento.
+Ante esa gran subida de precios, opté por una alternativa muy conocida en el mundo del almacenamiento doméstico llamada ***shucking***:
 
-### Precauciones antes de abrir la carcasa
+- **¿Qué es el *shucking*?** Consiste en comprar un disco duro externo de sobremesa (de los que llevan carcasa de plástico, fuente de alimentación y cable USB), abrir con cuidado su carcasa y **extraer el disco duro SATA estándar de 3,5" que viene dentro** para instalarlo directamente en las bahías internas del NAS.
+- En mi caso compré un **WD My Book** y le hice *shucking*, logrando **ahorrarme varios cientos de euros** en comparación con lo que costaba en ese momento comprar el disco interno equivalente suelto.
 
-1. **Pruébalo primero sin abrirlo:** Antes de hacer *shucking*, conecta el disco por USB al ordenador y comprueba con **CrystalDiskInfo** que su estado de salud es correcto y que funciona perfectamente (sin sectores reasignados ni errores). Así, si viene defectuoso de fábrica o dañado por el transporte, puedes devolverlo o tramitar cambio sin problema.
-2. **Comprueba la capacidad:** En los modelos externos de gran capacidad de WD (por ejemplo, de 8 TB o más) suelen montarse discos CMR en su interior.
+### Precauciones imprescindibles antes de abrirlo
+
+Si te animas a hacer *shucking* para ahorrar dinero, hay dos pasos que conviene seguir a rajatabla:
+
+1. **Pruébalo primero conectado por USB:** Antes de tocar la carcasa, enchufa el disco externo al ordenador tal y como viene de la caja y ábrelo con un programa gratuito como **CrystalDiskInfo**. Así compruebas en un minuto que el estado de salud es correcto y que funciona perfectamente sin errores de fábrica ni golpes del transporte. Si algo falla, aún estás a tiempo de devolverlo en la tienda.
+2. **Revisa la capacidad elegida:** En la gama **WD My Book**, los modelos de mayor capacidad (a partir de **8 TB o más**) son los que habitualmente montan discos CMR en su interior.
 
 > [!WARNING]
-> **Pérdida de garantía:** Al hacer *shucking* y abrir la carcasa externa del disco **pierdes automáticamente la garantía oficial del fabricante**. Asegúrate de haber probado bien el disco con **CrystalDiskInfo** antes de desmontarlo.
+> **Advertencia sobre la garantía:** Al hacer *shucking* y abrir la carcasa externa del producto **pierdes la garantía oficial del fabricante**. Precisamente por eso es tan importante probar primero el disco completo por USB con **CrystalDiskInfo** antes de desmontarlo.
 
 ---
 
-⬅️ [Volver al índice principal](../README.md) | ➡️ [Siguiente: Almacenamiento, ext4 y RAID](02-almacenamiento-ext4-raid.md)
+⬅️ [Volver al índice principal](../README.md) | ➡️ [Siguiente: Formatos de disco y RAID](02-almacenamiento-ext4-raid.md)
