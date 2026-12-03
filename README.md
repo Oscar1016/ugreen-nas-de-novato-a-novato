@@ -29,39 +29,6 @@ Soy estudiante de **Ingeniería de Computadores** y, al montar mi primer NAS, me
 
 ---
 
-## Arquitectura general del NAS
-
-```mermaid
-flowchart LR
-    subgraph Casa["🏠 Dentro de casa (Red local)"]
-        PC["💻 Ordenador Windows / Linux"]
-    end
-
-    subgraph Fuera["🌍 Fuera de casa (Universidad, viaje...)"]
-        Movil["📱 Portátil / Móvil"]
-    end
-
-    subgraph VPN["🔒 Túnel privado (Tailscale)"]
-        TS["Red privada Tailscale"]
-    end
-
-    subgraph NAS["🖥️ UGREEN DXP2800 GT (IP fija)"]
-        SMB["📂 Carpetas en red (SMB)"]
-        TSD["🔀 TSDProxy (Enlaces simples)"]
-        Apps["🐳 Apps Docker (Jellyfin, Immich, Juegos...)"]
-        Disco["💾 Discos CMR + ext4 / Btrfs + RAID"]
-    end
-
-    PC -- "Como un disco duro más" --> SMB
-    Movil -- "Simula estar en casa" --> TS
-    TS -- "Sin abrir puertos en el router" --> TSD
-    TSD --> Apps
-    SMB --> Disco
-    Apps --> Disco
-```
-
----
-
 ## Estructura y contenido de la guía
 
 Cada documento de la carpeta [`docs/`](docs/) funciona como un capítulo introductorio independiente:
